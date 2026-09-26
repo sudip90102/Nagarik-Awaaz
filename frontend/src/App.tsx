@@ -1,7 +1,7 @@
-import React from 'react';
+
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { Home, FileText, CheckCircle } from 'lucide-react';
+import { Home, FileText } from 'lucide-react';
 import HomePage from './pages/HomePage';
 import ReportForm from './pages/ReportForm';
 import StatusBoard from './pages/StatusBoard';

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Camera, CheckCircle, XCircle, Download } from 'lucide-react';
+import { LogOut, Camera, CheckCircle, Download } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 
 export default function StaffDashboard() {

@@ -10,7 +10,7 @@ interface NagarikDB extends DBSchema {
       categoryName: string;
       description: string;
       photo: File;
-      location: { lat: number; lng: number };
+      location: { lat: number; lng: number } | null;
       phone: string;
       timestamp: number;
     };

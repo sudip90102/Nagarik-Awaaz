@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Trash2, AlertTriangle, Droplet, LightbulbOff, Dog, ShieldAlert, ArrowUpCircle, MessageSquare, MapPin, Share2 } from 'lucide-react';
+import { Trash2, AlertTriangle, Droplet, LightbulbOff, ShieldAlert, ArrowUpCircle, MessageSquare, MapPin, Share2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const CATEGORIES = [
