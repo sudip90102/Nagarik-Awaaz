@@ -1,0 +1,73 @@
+CONCEPT NOTE
+Civic Issue Reporting & Resolution Platform
+Pilot Proposal for Bharatpur Metropolitan City
+
+1. Background & Problem
+Citizens across Bharatpur Metropolitan City (BMC) regularly encounter civic problems — potholes, uncollected garbage, broken streetlights, water outages, stray dog hazards — with no reliable, trackable way to report them to the responsible authority.
+The existing channels have structural weaknesses:
+Phone calls and in-person ward visits are slow, undocumented, and depend on who happens to answer.
+National platforms such as Hello Sarkar route complaints far from the local staff who can actually act on them, and citizens rarely see what happened after submission.
+Recent independent attempts (e.g. the Suchak platform, launched 2026) show that a reporting tool alone does not work: without a formal agreement with the receiving government body, reports have nowhere real to land, and adoption stalls — the platform has recorded no new reports in the weeks since launch.
+The core gap is not technology. It is the absence of an institutional commitment on the government side to receive, assign, and close reports, paired with a simple enough citizen-facing tool that people actually use it more than once.
+2. Objective
+Build and pilot a lightweight civic reporting platform that:
+Lets any citizen report a civic issue in under a minute, with a photo and automatic location, no account setup required.
+Routes each report directly to the responsible BMC ward office, not to a general inbox.
+Gives ward staff a simple queue to assign, act on, and close reports, with proof of resolution.
+Shows the public a live status of every report, to rebuild the trust that earlier tools failed to earn.
+3. Pilot Scope
+Geography:  1–2 wards within Bharatpur Metropolitan City, agreed jointly with BMC.
+Duration:  8–12 weeks from launch, with a review checkpoint at week 4.
+Issue categories (pilot set):  Deliberately narrow, limited to problems that are visually obvious from a single photo and do not require expert inspection to verify:
+Potholes and road damage
+Garbage not collected / illegal dumping
+Broken streetlights
+No water supply / pipe leakage
+Stray dog aggression
+Road blocked (landslide, fallen tree, flooding)
+The full category set (traffic, electricity, public safety, environment, and others) is retained in the data model for later phases but intentionally excluded from the pilot. Categories such as structural building damage or air pollution source require field inspection beyond what a citizen photo can establish, and adding them early would let BMC treat unverifiable reports the same as verifiable ones — undermining trust in the whole system.
+4. Why This Is Different From Prior Attempts
+5. Stakeholders & Responsibilities
+6. Success Metrics for the Pilot
+Number of reports submitted per week (adoption).
+Percentage of reports assigned within 48 hours (government responsiveness).
+Percentage of reports marked resolved with proof photo within the pilot window (closure rate).
+Repeat reporters — citizens who report more than once (trust signal).
+If assignment and closure rates stay low despite genuine effort, that is a signal to fix the government workflow before expanding scope, not to add more features.
+7. Risks & Mitigations
+
+TECHNICAL CONCEPT
+System Architecture & Implementation Plan
+
+1. Design Principles
+Mobile-first, low-bandwidth: majority of users are on mid-range Android phones over 3G/4G, not fibre broadband.
+No app-store dependency: a Progressive Web App (PWA) removes install friction and lets updates ship instantly.
+Narrow pilot scope: fewer categories and wards, proven end-to-end, before any horizontal expansion.
+Human verification over automation: ward staff confirm resolution in person; no AI auto-closing of tickets at this stage.
+2. High-Level Architecture
+Text-based architecture diagram (component view):
+3. Components
+4. Core Data Model
+5. Report Lifecycle
+received — citizen submits; auto-assigned to a ward via GPS lookup against ward boundaries.
+assigned — ward staff acknowledges and takes ownership.
+in_progress — staff has scheduled or begun work; citizen notified by SMS.
+resolved — staff uploads proof photo; citizen notified; report closes on public page.
+rejected — duplicate, out of jurisdiction, or invalid; requires a reason, visible publicly for accountability.
+6. Low-Bandwidth & Reliability Considerations
+Compress photos client-side to roughly 300–500 KB before upload; never send raw camera files.
+Queue submissions locally on the device if the network drops, retry automatically when connectivity returns.
+Keep the PWA's core bundle small; avoid heavy JS frameworks or component libraries beyond what's needed.
+SMS as the primary status channel, not push notifications, since browser push is unreliable on budget Android devices.
+7. Security & Data Handling
+Phone number is the only required citizen identifier; no email or password needed to submit a report.
+Ward staff accounts are role-based and provisioned by BMC administration, not self-registered.
+Photos and location data are public by design (status transparency), but reporter phone numbers are never shown publicly.
+Basic rate-limiting and duplicate-detection (same location + category within a short window) to reduce spam.
+8. What Is Explicitly Out of Scope for the Pilot
+Native mobile apps (iOS/Android) — PWA only.
+AI-based auto-categorisation or auto-routing beyond simple GPS-to-ward lookup.
+Upvoting, commenting, or social features.
+Multi-municipality support — Bharatpur ward boundaries hardcoded for now.
+Automatic resolution verification — a human at BMC confirms every closed report.
+9. Rough Build Timeline
