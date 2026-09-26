@@ -6,30 +6,32 @@ Nagarik Awaaz is a lightweight, mobile-first civic reporting platform built to b
 
 🌟 Key Features
 For Citizens
-Fast, Accountless Reporting: Report an issue in under a minute without needing an app download or account creation.
-Smart Geolocation: Automatically captures GPS coordinates and routes the issue to the correct local ward office.
-Offline-Ready: Built as a Progressive Web App (PWA). If you lose internet, your report is saved locally and automatically submitted when connectivity is restored.
-Transparent Status Board: View a live, interactive map of all reported issues in your ward and track their status in real-time.
-For Ward Officials
-Role-Gated Dashboards: Ward staff have a secure portal displaying only the issues within their jurisdiction.
-Simple 3-Action Workflow: Staff can quickly Acknowledge, Reject (with a public reason), or Resolve an issue.
-Mandatory Proof: Closing a ticket requires photographic proof of the resolution, ensuring accountability.
-Analytics & Data Export: Visual breakdowns of issue statuses and one-click CSV exports for municipal audits.
-🛠️ Technology Stack
-Frontend (Client & PWA)
+-Fast, Accountless Reporting: Report an issue in under a minute without needing an app download or account creation.
+-Smart Geolocation: Automatically captures GPS coordinates and routes the issue to the correct local ward office.
+-Offline-Ready: Built as a Progressive Web App (PWA). If you lose internet, your report is saved locally and automatically submitted when connectivity is restored.
+-Transparent Status Board: View a live, interactive map of all reported issues in your ward and track their status in real-time.
 
+For Ward Officials
+-Role-Gated Dashboards: Ward staff have a secure portal displaying only the issues within their jurisdiction.
+-Simple 3-Action Workflow: Staff can quickly Acknowledge, Reject (with a public reason), or Resolve an issue.
+-Mandatory Proof: Closing a ticket requires photographic proof of the resolution, ensuring accountability.
+-Analytics & Data Export: Visual breakdowns of issue statuses and one-click CSV exports for municipal audits.
+
+🛠️ Technology Stack
+Frontend (Client & PWA):
 React 19 & TypeScript
 Vite (for blazing fast builds)
 React-Leaflet (Interactive mapping)
 IndexedDB (for offline tolerance)
 Recharts (for dashboard analytics)
 Browser-side Image Compression (to ensure low bandwidth usage)
-Backend (API Server)
 
+Backend (API Server):
 Node.js & Express 5 (TypeScript)
 PostgreSQL + PostGIS (for spatial and boundary queries)
 Sharp (for image optimization pipeline)
 JWT Authentication for Staff
+
 🚀 Getting Started
 Follow these steps to run the platform locally on your machine.
 
